@@ -1,4 +1,4 @@
-# Flaskr
+﻿# Flaskr
 
 ## Запуск в Windows (PyCharm или CMD)
 
