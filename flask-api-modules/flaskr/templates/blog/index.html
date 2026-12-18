@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Главная{% endblock %}{% block content %}
+<div class="page-heading"><div><h1>Публикации</h1><p class="muted">Обсуждайте идеи и делитесь новостями.</p></div>{% if g.user %}<a class="primary button-link" href="{{ url_for('blog.create') }}">+ Написать пост</a>{% endif %}</div>
+{% if selected_tag %}<p>Фильтр: <strong>#{{ selected_tag }}</strong> · <a href="{{ url_for('blog.index') }}">Сбросить</a></p>{% endif %}
+{% for post in posts %}<article class="post panel"><div class="post-meta"><a href="{{ url_for('blog.user_profile', user_id=post.author_id) }}">{{ post.author_email }}</a><span>{{ post.created_at }}</span></div>
+<h2>{{ post.title }}</h2><p class="post-content">{{ post.content }}</p>
+{% if post.tags %}<div class="tags">{% for tag in post.tags %}<a href="{{ url_for('blog.index', tag=tag) }}">#{{ tag }}</a>{% endfor %}</div>{% endif %}
+<div class="post-actions"><span>♥ {{ post.like_count }}</span>{% if g.user %}<form method="post" action="{{ url_for('blog.toggle_like', post_id=post.id) }}"><button class="secondary" type="submit">{{ 'Убрать лайк' if post.liked else 'Нравится' }}</button></form>{% endif %}
+{% if g.user and g.user.id == post.author_id %}<a href="{{ url_for('blog.edit', post_id=post.id) }}">Редактировать</a><form method="post" action="{{ url_for('blog.delete', post_id=post.id) }}" onsubmit="return confirm('Удалить публикацию?')"><button class="danger" type="submit">Удалить</button></form>{% endif %}</div></article>
+{% else %}<section class="panel empty"><h2>Пока нет публикаций</h2><p>Здесь появятся посты пользователей.</p>{% if g.user %}<a href="{{ url_for('blog.create') }}">Создать первую публикацию</a>{% endif %}</section>{% endfor %}{% endblock %}

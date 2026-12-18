@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Вход{% endblock %}{% block content %}
+<section class="panel narrow"><h1>Вход</h1><form method="post">
+<label>Электронная почта<input type="email" name="log_name" autocomplete="email" required></label>
+<label>Пароль<input type="password" name="log_pass" autocomplete="current-password" required></label>
+<button class="primary" type="submit">Войти</button></form><p>Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрироваться</a></p></section>{% endblock %}
